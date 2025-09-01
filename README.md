@@ -1,6 +1,7 @@
 ## Getting Started
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+This is a Contact Book where you can store your contacts, view them, add a contact and delete a contact. 
+The first verison is a CLI version which uses an ArrayList to store the contacts
 
 ## Folder Structure
 
