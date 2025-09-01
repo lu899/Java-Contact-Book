@@ -1,7 +1,12 @@
 import java.util.*;
 
 public class ContactBook{
-    private ArrayList<Contact> contacts = new ArrayList<>();
+    private static final String FILENAME = "contacts.csv";
+    private List<Contact> contacts = ContactCSV.loadContacts(FILENAME);
+
+    public List<Contact> getContacts(){
+        return contacts;
+    }
 
     public void addContact(String name, String email, String phone){
         Contact contact = new Contact(name, email, phone);
@@ -19,8 +24,8 @@ public class ContactBook{
             if(contact.getName().equalsIgnoreCase(name)){
                 System.out.println("Contact found!!");
                 System.out.println(contact.toString());
+                System.out.println();
                 found = true;
-                break;
             }
         }
         if (!found) {

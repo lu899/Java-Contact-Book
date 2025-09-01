@@ -21,12 +21,25 @@ public class App {
             scanner.nextLine();
 
             switch (choice) {
-                case 1 -> addContact();
-                case 2 -> searchContact();
-                case 3 -> deleteContact();
-                case 4 -> contactBook.viewAllContacts();
-                case 5 -> isRunning = false;        
-                default -> System.out.println("Invalid choice! Try Again");
+                case 1 :
+                    addContact();
+                    break;
+                case 2 :
+                    searchContact();
+                    break;
+                case 3 :
+                    deleteContact();
+                    break;
+                case 4 :
+                    contactBook.viewAllContacts();
+                    break;
+                case 5 :
+                    ContactCSV.saveContacts(contactBook.getContacts(), "contacts.csv");
+                    System.out.println("Contacts Saved. Goodbye!");
+                    isRunning = false;
+                    break;        
+                default:
+                     System.out.println("Invalid choice! Try Again");
             }
         }
 
@@ -50,7 +63,7 @@ public class App {
     }
 
     private static void deleteContact(){
-        System.out.println("Enter contact name: ");
+        System.out.print("Enter contact name: ");
         String name = scanner.nextLine();
         contactBook.deleteContact(name, scanner);
     }
