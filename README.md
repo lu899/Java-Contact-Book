@@ -1,6 +1,6 @@
 ## Getting Started
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+In this version we save the contacts to the contacts csv file so that you don't lose them when you exit the program
 
 ## Folder Structure
 
