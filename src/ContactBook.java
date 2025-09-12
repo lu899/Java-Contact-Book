@@ -1,4 +1,6 @@
+import java.awt.Font;
 import java.util.*;
+import javax.swing.*;
 
 public class ContactBook{
     private static final String FILENAME = "contacts.csv";
@@ -11,10 +13,10 @@ public class ContactBook{
     public void addContact(String name, String email, String phone){
         Contact contact = new Contact(name, email, phone);
         if (contacts.contains(contact)) {
-            System.out.println("Contact already available!!");
+            JOptionPane.showMessageDialog(null, "Contact already available!!");
         } else {
             contacts.add(contact);
-            System.out.println(name + " added successfully!!");
+            JOptionPane.showMessageDialog(null, name + " added successfully!");
         }
     }
 
@@ -33,7 +35,7 @@ public class ContactBook{
         }
     }
 
-    public void deleteContact(String name, Scanner scanner){
+    public void deleteContact(String name){
         ArrayList<Contact> matchingContacts = new ArrayList<>();
         for (Contact contact : contacts) {
             if (contact.getName().equalsIgnoreCase(name)) {
@@ -42,28 +44,56 @@ public class ContactBook{
         }
 
         if (matchingContacts.isEmpty()) {
-            System.out.println("Contact not found");
+            JOptionPane.showMessageDialog(null, "Contact not found");
         } else if(matchingContacts.size() == 1){
             contacts.remove(matchingContacts.get(0));
-            System.out.println(name + " has been deleted successfully");
+            JOptionPane.showMessageDialog(null, name + " has been deleted successfully");
         } else {
-            System.out.println("Multiple contacts found with the name " + name + ":");
+            JFrame frame = new JFrame();
+            frame.setSize(500, 500);
+            frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+            JPanel main = new JPanel();
+            main.setLayout(new BoxLayout(main, BoxLayout.Y_AXIS));
+
+            JLabel label = new JLabel("Multiple contacts found with the name " + name + ":");
+            label.setFont(new Font("Verdana", Font.BOLD, 25));
+            main.add(label);
+
             for(int i=0; i< matchingContacts.size(); i++){
-                System.out.println((i+1) + ". " + matchingContacts.get(i).toString());
-                System.out.println();
+                Contact c = matchingContacts.get(i);
+
+                JPanel cPanel = new JPanel();
+                cPanel.setLayout(new BoxLayout(cPanel, BoxLayout.Y_AXIS));
+
+                JLabel nameLabel = new JLabel((i+1) + c.getName());
+                nameLabel.setFont(new Font("Segoe UI", Font.PLAIN, 22));
+
+                JLabel email = new JLabel(c.getEmail());
+                email.setFont(new Font("Segoe UI", Font.PLAIN, 22));
+
+                JLabel phone = new JLabel(c.getPhone());
+                phone.setFont(new Font("Segoe UI", Font.PLAIN, 22));
+
+                cPanel.add(nameLabel);
+                cPanel.add(email);
+                cPanel.add(phone);
+                main.add(cPanel);
             }
 
-            System.out.print("Enter the number of the contact to delete: ");
+            frame.getContentPane().add(main);
+            frame.setVisible(true);
+
+            int choice = Integer.parseInt(JOptionPane.showInputDialog(frame, "Enter the number of the contact to delete: "));
             try {
-                int choice = scanner.nextInt();
                 if (choice >= 1 && choice <= matchingContacts.size()) {
                     contacts.remove(matchingContacts.get(choice-1));
-                    System.out.println("Contact deleted successfully");
+                    JOptionPane.showMessageDialog(frame, "Contact deleted successfully");
                 } else {
-                    System.out.println("Invalid choice. Deletion cancelled.");
+                    JOptionPane.showMessageDialog(frame, "Invalid choice. Deletion cancelled.");
                 }
             } catch (InputMismatchException e) {
-                System.out.println("Invalid input. Deletion cancelled");
+                JOptionPane.showMessageDialog(frame, "Invalid input. Deletion cancelled");
             }
         }
     }
