@@ -32,4 +32,13 @@ public class Contact {
                getEmail().equalsIgnoreCase(contact.getEmail()) &&
                getPhone().equals(contact.getPhone());
     }
+    
+    @Override
+    public int hashCode() {
+        int result = 17;
+        result = 31 * result + (name == null ? 0 : name.toLowerCase().hashCode());
+        result = 31 * result + (email == null ? 0 : email.toLowerCase().hashCode());
+        result = 31 * result + (phone == null ? 0 : phone.hashCode());
+        return result;
+    }
 }
